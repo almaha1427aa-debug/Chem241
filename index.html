@@ -1,0 +1,1516 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHEM 241 — Formula Reference</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2236;
+    --border: #1e2d45;
+    --accent1: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --accent4: #f59e0b;
+    --accent5: #ef4444;
+    --accent6: #ec4899;
+    --accent7: #8b5cf6;
+    --text: #e2e8f0;
+    --text-muted: #64748b;
+    --text-dim: #94a3b8;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+background: var(–bg);
+color: var(–text);
+font-family: ‘DM Mono’, monospace;
+min-height: 100vh;
+overflow-x: hidden;
+}
+
+/* ── BACKGROUND GRID ── */
+body::before {
+content: ‘’;
+position: fixed;
+inset: 0;
+background-image:
+linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+background-size: 40px 40px;
+pointer-events: none;
+z-index: 0;
+}
+
+/* ── HOME PAGE ── */
+#home {
+position: relative;
+z-index: 1;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+align-items: center;
+padding: 60px 20px 80px;
+}
+
+.site-header {
+text-align: center;
+margin-bottom: 70px;
+}
+
+.site-header .badge {
+display: inline-block;
+font-family: ‘DM Mono’, monospace;
+font-size: 11px;
+letter-spacing: 3px;
+color: var(–accent1);
+text-transform: uppercase;
+border: 1px solid rgba(0,212,255,0.3);
+padding: 6px 16px;
+border-radius: 2px;
+margin-bottom: 24px;
+}
+
+.site-header h1 {
+font-family: ‘Syne’, sans-serif;
+font-size: clamp(2.8rem, 6vw, 5rem);
+font-weight: 800;
+line-height: 1.05;
+letter-spacing: -2px;
+background: linear-gradient(135deg, #fff 0%, var(–accent1) 50%, var(–accent2) 100%);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+margin-bottom: 16px;
+}
+
+.site-header p {
+color: var(–text-dim);
+font-size: 14px;
+letter-spacing: 1px;
+}
+
+/* ── CHAPTER GRID ── */
+.chapters-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+gap: 20px;
+width: 100%;
+max-width: 1100px;
+}
+
+.chapter-card {
+position: relative;
+background: var(–surface);
+border: 1px solid var(–border);
+border-radius: 12px;
+padding: 28px;
+cursor: pointer;
+transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+overflow: hidden;
+text-align: left;
+}
+
+.chapter-card::before {
+content: ‘’;
+position: absolute;
+top: 0; left: 0; right: 0;
+height: 3px;
+background: var(–card-color);
+opacity: 0.8;
+}
+
+.chapter-card::after {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: radial-gradient(ellipse at top left, var(–card-glow) 0%, transparent 60%);
+opacity: 0;
+transition: opacity 0.3s;
+pointer-events: none;
+}
+
+.chapter-card:hover {
+border-color: var(–card-color);
+transform: translateY(-4px);
+box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 0 1px var(–card-color);
+}
+
+.chapter-card:hover::after { opacity: 1; }
+
+.chapter-card:nth-child(1) { –card-color: #00d4ff; –card-glow: rgba(0,212,255,0.08); }
+.chapter-card:nth-child(2) { –card-color: #10b981; –card-glow: rgba(16,185,129,0.08); }
+.chapter-card:nth-child(3) { –card-color: #f59e0b; –card-glow: rgba(245,158,11,0.08); }
+.chapter-card:nth-child(4) { –card-color: #ef4444; –card-glow: rgba(239,68,68,0.08); }
+.chapter-card:nth-child(5) { –card-color: #ec4899; –card-glow: rgba(236,72,153,0.08); }
+.chapter-card:nth-child(6) { –card-color: #8b5cf6; –card-glow: rgba(139,92,246,0.08); }
+.chapter-card:nth-child(7) { –card-color: #06b6d4; –card-glow: rgba(6,182,212,0.08); }
+
+.card-number {
+font-family: ‘Syne’, sans-serif;
+font-size: 11px;
+font-weight: 700;
+letter-spacing: 3px;
+color: var(–card-color);
+text-transform: uppercase;
+margin-bottom: 12px;
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.card-number::after {
+content: ‘’;
+flex: 1;
+height: 1px;
+background: linear-gradient(90deg, var(–card-color), transparent);
+opacity: 0.4;
+}
+
+.card-title {
+font-family: ‘Syne’, sans-serif;
+font-size: 1.25rem;
+font-weight: 700;
+color: #fff;
+margin-bottom: 16px;
+letter-spacing: -0.5px;
+}
+
+.card-topics {
+display: flex;
+flex-direction: column;
+gap: 6px;
+}
+
+.topic-pill {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+font-size: 11px;
+color: var(–text-dim);
+letter-spacing: 0.3px;
+}
+
+.topic-pill::before {
+content: ‘→’;
+color: var(–card-color);
+font-size: 10px;
+}
+
+.card-arrow {
+position: absolute;
+bottom: 24px;
+right: 24px;
+width: 32px;
+height: 32px;
+border: 1px solid var(–card-color);
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+color: var(–card-color);
+font-size: 14px;
+opacity: 0;
+transform: translateX(-6px);
+transition: all 0.3s;
+}
+
+.chapter-card:hover .card-arrow {
+opacity: 1;
+transform: translateX(0);
+}
+
+/* ── CHAPTER PAGE ── */
+#chapter-page {
+display: none;
+position: fixed;
+inset: 0;
+z-index: 10;
+background: var(–bg);
+overflow: hidden;
+}
+
+#chapter-page.active { display: flex; }
+
+/* ── SIDEBAR ── */
+.sidebar {
+width: 280px;
+min-width: 280px;
+background: var(–surface);
+border-right: 1px solid var(–border);
+display: flex;
+flex-direction: column;
+overflow: hidden;
+position: relative;
+z-index: 2;
+}
+
+.sidebar-header {
+padding: 24px 20px;
+border-bottom: 1px solid var(–border);
+}
+
+.back-btn {
+display: flex;
+align-items: center;
+gap: 8px;
+font-size: 11px;
+letter-spacing: 2px;
+color: var(–text-muted);
+text-transform: uppercase;
+cursor: pointer;
+transition: color 0.2s;
+margin-bottom: 20px;
+background: none;
+border: none;
+}
+
+.back-btn:hover { color: var(–accent1); }
+
+.sidebar-chapter-num {
+font-size: 10px;
+letter-spacing: 3px;
+color: var(–chapter-accent);
+text-transform: uppercase;
+margin-bottom: 6px;
+}
+
+.sidebar-chapter-title {
+font-family: ‘Syne’, sans-serif;
+font-size: 1rem;
+font-weight: 700;
+color: #fff;
+line-height: 1.3;
+}
+
+.sidebar-nav {
+flex: 1;
+overflow-y: auto;
+padding: 16px 0;
+}
+
+.sidebar-nav::-webkit-scrollbar { width: 4px; }
+.sidebar-nav::-webkit-scrollbar-track { background: transparent; }
+.sidebar-nav::-webkit-scrollbar-thumb { background: var(–border); border-radius: 2px; }
+
+.nav-section {
+margin-bottom: 4px;
+}
+
+.nav-section-label {
+font-size: 10px;
+letter-spacing: 2px;
+color: var(–text-muted);
+text-transform: uppercase;
+padding: 12px 20px 6px;
+}
+
+.nav-item {
+display: flex;
+align-items: center;
+gap: 10px;
+padding: 9px 20px;
+font-size: 12px;
+color: var(–text-dim);
+cursor: pointer;
+transition: all 0.15s;
+border-left: 2px solid transparent;
+letter-spacing: 0.3px;
+}
+
+.nav-item:hover {
+color: var(–chapter-accent);
+background: rgba(255,255,255,0.03);
+border-left-color: rgba(255,255,255,0.1);
+}
+
+.nav-item.active {
+color: var(–chapter-accent);
+background: rgba(255,255,255,0.04);
+border-left-color: var(–chapter-accent);
+}
+
+.nav-item-dot {
+width: 4px;
+height: 4px;
+border-radius: 50%;
+background: currentColor;
+flex-shrink: 0;
+opacity: 0.6;
+}
+
+/* ── CONTENT AREA ── */
+.content-area {
+flex: 1;
+overflow-y: auto;
+padding: 0;
+position: relative;
+}
+
+.content-area::-webkit-scrollbar { width: 6px; }
+.content-area::-webkit-scrollbar-track { background: transparent; }
+.content-area::-webkit-scrollbar-thumb { background: var(–border); border-radius: 3px; }
+
+/* ── FORMULA PAGE ── */
+.formula-page {
+display: none;
+padding: 48px 52px;
+max-width: 820px;
+animation: fadeSlideIn 0.3s ease;
+}
+
+.formula-page.active { display: block; }
+
+@keyframes fadeSlideIn {
+from { opacity: 0; transform: translateY(12px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.formula-header {
+margin-bottom: 40px;
+padding-bottom: 24px;
+border-bottom: 1px solid var(–border);
+}
+
+.formula-tag {
+font-size: 10px;
+letter-spacing: 3px;
+color: var(–chapter-accent);
+text-transform: uppercase;
+margin-bottom: 10px;
+}
+
+.formula-title {
+font-family: ‘Syne’, sans-serif;
+font-size: 2rem;
+font-weight: 800;
+color: #fff;
+letter-spacing: -1px;
+margin-bottom: 8px;
+}
+
+.formula-subtitle {
+font-size: 13px;
+color: var(–text-muted);
+}
+
+/* ── LAW CARD ── */
+.law-card {
+background: var(–surface);
+border: 1px solid var(–border);
+border-radius: 10px;
+margin-bottom: 20px;
+overflow: hidden;
+transition: border-color 0.2s;
+}
+
+.law-card:hover { border-color: rgba(255,255,255,0.12); }
+
+.law-card-header {
+display: flex;
+align-items: center;
+gap: 14px;
+padding: 18px 22px;
+border-bottom: 1px solid var(–border);
+background: rgba(255,255,255,0.02);
+}
+
+.law-number {
+font-family: ‘Syne’, sans-serif;
+font-size: 11px;
+font-weight: 700;
+color: var(–chapter-accent);
+background: rgba(255,255,255,0.05);
+border: 1px solid rgba(255,255,255,0.08);
+width: 28px;
+height: 28px;
+border-radius: 6px;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+}
+
+.law-name {
+font-family: ‘Syne’, sans-serif;
+font-size: 1rem;
+font-weight: 700;
+color: #fff;
+}
+
+.law-body {
+padding: 22px;
+}
+
+/* ── FORMULA BOX ── */
+.formula-box {
+background: rgba(0,0,0,0.3);
+border: 1px solid rgba(255,255,255,0.06);
+border-left: 3px solid var(–chapter-accent);
+border-radius: 8px;
+padding: 16px 20px;
+margin: 14px 0;
+font-size: 15px;
+overflow-x: auto;
+}
+
+.formula-box .MathJax { color: #fff !important; }
+
+/* ── TABLE ── */
+.law-table {
+width: 100%;
+border-collapse: collapse;
+font-size: 12px;
+margin: 14px 0;
+}
+
+.law-table th {
+font-size: 10px;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: var(–text-muted);
+padding: 8px 14px;
+text-align: left;
+border-bottom: 1px solid var(–border);
+font-weight: 500;
+}
+
+.law-table td {
+padding: 9px 14px;
+color: var(–text-dim);
+border-bottom: 1px solid rgba(255,255,255,0.03);
+vertical-align: top;
+}
+
+.law-table tr:last-child td { border-bottom: none; }
+
+.law-table td:first-child { color: var(–chapter-accent); font-family: ‘DM Mono’, monospace; }
+
+/* ── EXAMPLE BOX ── */
+.example-box {
+background: rgba(255,255,255,0.02);
+border: 1px solid rgba(255,255,255,0.05);
+border-radius: 8px;
+padding: 14px 18px;
+margin-top: 14px;
+font-size: 12px;
+color: var(–text-dim);
+line-height: 1.7;
+}
+
+.example-label {
+font-size: 10px;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: var(–chapter-accent);
+margin-bottom: 8px;
+opacity: 0.8;
+}
+
+/* ── RULE BOX ── */
+.rule-box {
+display: flex;
+gap: 10px;
+align-items: flex-start;
+padding: 12px 16px;
+background: rgba(255,255,255,0.02);
+border-radius: 6px;
+margin: 10px 0;
+font-size: 12px;
+color: var(–text-dim);
+line-height: 1.6;
+}
+
+.rule-box::before {
+content: ‘!’;
+font-weight: 700;
+font-size: 10px;
+color: var(–chapter-accent);
+background: rgba(255,255,255,0.05);
+width: 20px;
+height: 20px;
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+flex-shrink: 0;
+margin-top: 1px;
+}
+
+/* ── SIGN TABLE ── */
+.sign-grid {
+display: grid;
+grid-template-columns: 1fr 1fr 1fr;
+gap: 8px;
+margin: 14px 0;
+}
+
+.sign-cell {
+background: rgba(255,255,255,0.02);
+border: 1px solid var(–border);
+border-radius: 6px;
+padding: 10px 12px;
+font-size: 11px;
+text-align: center;
+}
+
+.sign-cell .sign-label {
+font-size: 16px;
+font-weight: 700;
+font-family: ‘Syne’, sans-serif;
+color: var(–chapter-accent);
+margin-bottom: 4px;
+}
+
+.sign-cell .sign-text { color: var(–text-muted); font-size: 10px; line-height: 1.4; }
+
+/* ── SECTION LABEL ── */
+.section-label {
+font-size: 10px;
+letter-spacing: 3px;
+color: var(–text-muted);
+text-transform: uppercase;
+margin: 8px 0 12px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+.sidebar { width: 240px; min-width: 240px; }
+.formula-page { padding: 28px 24px; }
+.formula-title { font-size: 1.5rem; }
+}
+
+@media (max-width: 600px) {
+#chapter-page { flex-direction: column; }
+.sidebar { width: 100%; min-width: unset; max-height: 200px; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- ══════════════ HOME PAGE ══════════════ -->
+
+<div id="home">
+  <div class="site-header">
+    <div class="badge">CHEM 241</div>
+    <h1>Formula<br>Reference</h1>
+    <p>Compiled by <strong style="color:#fff">Almaha Abdullah Al-Rashidi</strong> &nbsp;·&nbsp; Section F3</p>
+  </div>
+
+  <div class="chapters-grid">
+
+```
+<div class="chapter-card" onclick="openChapter(1)">
+  <div class="card-number">Chapter 01</div>
+  <div class="card-title">Properties of Gases</div>
+  <div class="card-topics">
+    <div class="topic-pill">Gas Laws (Boyle, Charles, Avogadro)</div>
+    <div class="topic-pill">Ideal Gas Law — PV = nRT</div>
+    <div class="topic-pill">Dalton's Law & Partial Pressure</div>
+    <div class="topic-pill">Real Gases & Van der Waals</div>
+  </div>
+  <div class="card-arrow">→</div>
+</div>
+
+<div class="chapter-card" onclick="openChapter(2)">
+  <div class="card-number">Chapter 02</div>
+  <div class="card-title">The First Law</div>
+  <div class="card-topics">
+    <div class="topic-pill">ΔU = q + w</div>
+    <div class="topic-pill">Enthalpy & Calorimetry</div>
+    <div class="topic-pill">Hess's Law & ΔHf°</div>
+    <div class="topic-pill">Joule-Thomson Effect</div>
+  </div>
+  <div class="card-arrow">→</div>
+</div>
+
+<div class="chapter-card" onclick="openChapter(3)">
+  <div class="card-number">Chapter 03</div>
+  <div class="card-title">The Second Law</div>
+  <div class="card-topics">
+    <div class="topic-pill">Entropy — S = k ln W</div>
+    <div class="topic-pill">ΔSuniv = ΔSsys + ΔSsurr</div>
+    <div class="topic-pill">Third Law of Thermodynamics</div>
+    <div class="topic-pill">Gibbs Free Energy ΔG</div>
+  </div>
+  <div class="card-arrow">→</div>
+</div>
+
+<div class="chapter-card" onclick="openChapter(4)">
+  <div class="card-number">Chapter 04</div>
+  <div class="card-title">Phase Diagrams (One Component)</div>
+  <div class="card-topics">
+    <div class="topic-pill">Triple & Critical Points</div>
+    <div class="topic-pill">Clapeyron Equation</div>
+    <div class="topic-pill">Clausius-Clapeyron Equation</div>
+    <div class="topic-pill">CO₂, Water & Helium Diagrams</div>
+  </div>
+  <div class="card-arrow">→</div>
+</div>
+
+<div class="chapter-card" onclick="openChapter(5)">
+  <div class="card-number">Chapter 05</div>
+  <div class="card-title">Simple Mixtures</div>
+  <div class="card-topics">
+    <div class="topic-pill">Raoult's Law & Henry's Law</div>
+    <div class="topic-pill">Colligative Properties</div>
+    <div class="topic-pill">Osmotic Pressure Π = [B]RT</div>
+    <div class="topic-pill">Debye-Hückel Limiting Law</div>
+  </div>
+  <div class="card-arrow">→</div>
+</div>
+
+<div class="chapter-card" onclick="openChapter(6)">
+  <div class="card-number">Chapter 06</div>
+  <div class="card-title">Phase Diagrams (Two Components)</div>
+  <div class="card-topics">
+    <div class="topic-pill">Phase Rule — F = C − P + 2</div>
+    <div class="topic-pill">Lever Rule</div>
+    <div class="topic-pill">Azeotropes</div>
+    <div class="topic-pill">Eutectic Systems</div>
+  </div>
+  <div class="card-arrow">→</div>
+</div>
+
+<div class="chapter-card" onclick="openChapter(7)">
+  <div class="card-number">Chapter 07</div>
+  <div class="card-title">Chemical Equilibrium</div>
+  <div class="card-topics">
+    <div class="topic-pill">ΔᵣG° = −RT ln K</div>
+    <div class="topic-pill">Reaction Quotient Q</div>
+    <div class="topic-pill">Le Chatelier's Principle</div>
+    <div class="topic-pill">Van't Hoff Equation</div>
+  </div>
+  <div class="card-arrow">→</div>
+</div>
+```
+
+  </div>
+</div>
+
+<!-- ══════════════ CHAPTER PAGE ══════════════ -->
+
+<div id="chapter-page">
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <button class="back-btn" onclick="goHome()">← Back</button>
+      <div class="sidebar-chapter-num" id="sidebar-num"></div>
+      <div class="sidebar-chapter-title" id="sidebar-title"></div>
+    </div>
+    <nav class="sidebar-nav" id="sidebar-nav"></nav>
+  </div>
+
+  <div class="content-area" id="content-area"></div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+//  DATA
+// ═══════════════════════════════════════════
+const chapters = {
+
+  1: {
+    title: "Properties of Gases",
+    color: "#00d4ff",
+    sections: [
+      {
+        label: "Gas Laws",
+        items: [
+          {
+            id: "boyle", name: "Boyle's Law",
+            formula: `\\(PV = \\text{constant}\\quad (n, T \\text{ constant})\\)`,
+            table: [["P","Pressure","atm / Pa"],["V","Volume","L / dm³"]],
+            relationship: "P and V are inversely proportional — if P doubles, V halves",
+            example: "Gas at 2 atm and 5 L → expanded to 10 L → P becomes 1 atm"
+          },
+          {
+            id: "charles", name: "Charles's Law",
+            formula: `\\(\\dfrac{V}{T} = \\text{constant}\\quad (n, P \\text{ constant})\\)`,
+            table: [["V","Volume","L"],["T","Temperature","Kelvin (K)"]],
+            relationship: "V and T are directly proportional — T must always be in Kelvin (K = °C + 273)",
+            example: "Gas at 200 K with volume 5 L → at 400 K volume becomes 10 L"
+          },
+          {
+            id: "avogadro", name: "Avogadro's Law",
+            formula: `\\(\\dfrac{V}{n} = \\text{constant}\\quad (P, T \\text{ constant})\\)`,
+            table: [["V","Volume","L"],["n","Moles","mol"]],
+            relationship: "V and n are directly proportional — equal volumes of gases at same T and P contain equal numbers of molecules",
+            example: "1 mol of any ideal gas at STP = 22.4 L"
+          },
+          {
+            id: "combined", name: "Combined Gas Law",
+            formula: `\\(\\dfrac{P_1 V_1}{n_1 T_1} = \\dfrac{P_2 V_2}{n_2 T_2}\\)`,
+            table: [["P","Pressure","atm"],["V","Volume","L"],["n","Moles","mol"],["T","Temperature","K"]],
+            relationship: "Combines Boyle's, Charles's, and Avogadro's Laws into one equation",
+            example: "N₂ at 100 atm and 300 K, heated to 500 K at constant V: P₂ = (500/300) × 100 = 167 atm"
+          },
+          {
+            id: "ideal", name: "Ideal Gas Law",
+            formula: `\\(PV = nRT\\)`,
+            table: [["P","Pressure","atm"],["V","Volume","L"],["n","Moles","mol"],["R","Gas constant","0.08206 L·atm/mol·K"],["T","Temperature","K"]],
+            relationship: "Describes the state of an ideal gas — combines all three classical laws",
+            example: "1 mol gas at 273 K and 1 atm → V = (1 × 0.08206 × 273)/1 = 22.4 L"
+          }
+        ]
+      },
+      {
+        label: "Pressure & Units",
+        items: [
+          {
+            id: "pressure", name: "Pressure Definition",
+            formula: `\\(P = \\dfrac{F}{A}\\)`,
+            table: [["P","Pressure","Pascal (Pa) = N/m²"],["F","Force","Newton (N)"],["A","Area","m²"]],
+            relationship: "Pressure is force applied per unit area",
+            example: "Mass 1 kg on area 1×10⁻⁸ m² → P = 9.8×10⁸ Pa"
+          },
+          {
+            id: "units", name: "Pressure Unit Conversions",
+            formula: `\\(1\\text{ atm} = 101325\\text{ Pa} = 1.01325\\text{ bar} = 760\\text{ Torr}\\)`,
+            table: [["1 atm","101325 Pa","standard"],["1 bar","100000 Pa","≈ 1 atm"],["1 Torr","133.32 Pa","≈ 1 mmHg"],["STP","0°C, 1 atm","standard conditions"]],
+            relationship: "Different units all measure the same physical quantity — pressure",
+            example: "1 atm = 760 Torr = 101.325 kPa = 1.01325 bar"
+          }
+        ]
+      },
+      {
+        label: "Gas Mixtures",
+        items: [
+          {
+            id: "dalton", name: "Dalton's Law of Partial Pressures",
+            formula: `\\(P_{total} = P_A + P_B + P_C + \\cdots\\quad\\text{and}\\quad P_J = x_J P_{total}\\)`,
+            table: [["Pⱼ","Partial pressure of J","atm"],["xⱼ","Mole fraction of J","dimensionless (0–1)"],["Ptotal","Total pressure","atm"]],
+            relationship: "Total pressure of a gas mixture equals the sum of individual partial pressures",
+            example: "n(N₂) = 2.69 out of 3.45 mol total → x = 0.78 → P(N₂) = 0.78 atm"
+          }
+        ]
+      },
+      {
+        label: "Real Gases",
+        items: [
+          {
+            id: "compress", name: "Compression Factor Z",
+            formula: `\\(Z = \\dfrac{V_m}{V_m^\\circ}\\)`,
+            table: [["Z","Compression factor","Z = 1 for ideal gas"],["Vₘ","Actual molar volume","dm³/mol"],["V°ₘ","Ideal molar volume","dm³/mol"]],
+            relationship: "Z > 1 → gas is more expanded than ideal; Z < 1 → more compressed than ideal",
+            example: "For ideal gas Z = 1 at all pressures; real gases deviate at high P or low T"
+          },
+          {
+            id: "vdw", name: "Van der Waals Equation",
+            formula: `\\(\\left(P + \\dfrac{n^2 a}{V^2}\\right)(V - nb) = nRT\\)`,
+            table: [["a","Intermolecular attraction","atm·L²/mol²"],["b","Volume of molecules","L/mol"],["n","Moles","mol"],["P","Pressure","atm"]],
+            relationship: "Corrects for real gas behavior: 'a' accounts for attractions, 'b' accounts for molecular volume",
+            example: "1 mol Cl₂ in 22.41 L at 0°C → pressure slightly below 1 atm due to attraction forces"
+          }
+        ]
+      }
+    ]
+  },
+
+  2: {
+    title: "The First Law",
+    color: "#10b981",
+    sections: [
+      {
+        label: "Work & Heat",
+        items: [
+          {
+            id: "firstlaw", name: "The First Law of Thermodynamics",
+            formula: `\\(\\Delta U = q + w\\)`,
+            table: [["ΔU","Change in internal energy","J or kJ"],["q","Heat (+ absorbed, − released)","J"],["w","Work (+ on system, − by system)","J"]],
+            relationship: "Energy is conserved — the change in internal energy equals heat added plus work done on the system",
+            example: "System absorbs 50 J of heat and 20 J work done on it → ΔU = 50 + 20 = +70 J"
+          },
+          {
+            id: "expwork", name: "Expansion Work",
+            formula: `\\(w = -P_{ex}\\Delta V\\)`,
+            table: [["Pₑₓ","External pressure","atm / Pa"],["ΔV","Volume change (Vf − Vi)","L / m³"],["w","Work","J"]],
+            relationship: "Work done against constant external pressure. Free expansion (Pex = 0) → w = 0",
+            example: "Gas expands against 1 atm from 2 L to 5 L → w = −1 × 3 = −3 L·atm = −304 J"
+          },
+          {
+            id: "revwork", name: "Reversible Isothermal Work",
+            formula: `\\(w = -nRT\\ln\\dfrac{V_f}{V_i}\\)`,
+            table: [["n","Moles","mol"],["R","Gas constant","8.314 J/mol·K"],["T","Temperature","K"],["Vf/Vi","Volume ratio","dimensionless"]],
+            relationship: "Maximum work obtainable from isothermal expansion — more negative than irreversible work",
+            example: "1 mol ideal gas doubles volume at 298 K → w = −(1)(8.314)(298)ln2 = −1717 J"
+          }
+        ]
+      },
+      {
+        label: "Internal Energy",
+        items: [
+          {
+            id: "heatcap", name: "Heat Capacity",
+            formula: `\\(q_v = C_v \\Delta T \\Rightarrow \\Delta U = C_v \\Delta T\\\\[6pt]q_p = C_p \\Delta T \\Rightarrow \\Delta H = C_p \\Delta T\\\\[6pt]q = m \\cdot C_s \\cdot \\Delta T\\)`,
+            table: [["Cᵥ","Heat capacity constant V","J/K"],["Cₚ","Heat capacity constant P","J/K"],["Cs","Specific heat","J/g·K"],["ΔT","Temperature change","K or °C"]],
+            relationship: "Cp > Cv always. For water: Cs = 4.18 J/g·K",
+            example: "Heating 100 g water by 6.5 K → q = 4.18 × 100 × 6.5 = 2717 J"
+          },
+          {
+            id: "kinetic", name: "Kinetic Energy",
+            formula: `\\(E_k = \\dfrac{1}{2}mv^2\\)`,
+            table: [["m","Mass","kg"],["v","Speed","m/s"],["Eₖ","Kinetic Energy","J"]],
+            relationship: "Kinetic energy increases with speed squared — basis of the kinetic molecular theory",
+            example: "Molecule with m = 5×10⁻²⁶ kg moving at 500 m/s → Ek = 6.25×10⁻²¹ J"
+          }
+        ]
+      },
+      {
+        label: "Enthalpy",
+        items: [
+          {
+            id: "enthalpy", name: "Enthalpy Definition",
+            formula: `\\(H = U + PV\\quad\\Rightarrow\\quad\\Delta H = \\Delta U + P\\Delta V = q_p\\)`,
+            table: [["H","Enthalpy","kJ"],["U","Internal energy","kJ"],["PV","Pressure × Volume","kJ"],["ΔH < 0","Exothermic","releases heat"],["ΔH > 0","Endothermic","absorbs heat"]],
+            relationship: "Enthalpy change equals heat exchanged at constant pressure — most reactions occur at constant P",
+            example: "Combustion of methane releases 890 kJ/mol → ΔH = −890 kJ/mol (exothermic)"
+          },
+          {
+            id: "rxnenthalpy", name: "Enthalpy of Reaction",
+            formula: `\\(\\Delta H°_{rxn} = \\sum n\\Delta H°_f(\\text{products}) - \\sum m\\Delta H°_f(\\text{reactants})\\)`,
+            table: [["ΔH°f","Standard enthalpy of formation","kJ/mol"],["n, m","Stoichiometric coefficients","—"],["Rule","ΔH°f for elements in stable state","= 0"]],
+            relationship: "Products minus reactants — always subtract reactants from products",
+            example: "Combustion C₃H₈ → ΔH°rxn = [3(−393.5) + 4(−285.8)] − [(−103.8)] = −2220 kJ"
+          }
+        ]
+      },
+      {
+        label: "Thermochemistry",
+        items: [
+          {
+            id: "hess", name: "Hess's Law",
+            formula: `\\(\\Delta H_{total} = \\Delta H_1 + \\Delta H_2 + \\Delta H_3 + \\cdots\\)`,
+            table: [["Rule 1","Reverse reaction","reverse sign of ΔH"],["Rule 2","Multiply reaction by n","multiply ΔH by n"],["Rule 3","ΔH is a state function","path independent"]],
+            relationship: "Enthalpy change is independent of the path taken — only depends on initial and final states",
+            example: "C + O₂ → CO₂: −393.5; CO + ½O₂ → CO₂: −283.0 → C + ½O₂ → CO: ΔH = −110.5 kJ"
+          },
+          {
+            id: "calorimetry", name: "Calorimetry",
+            formula: `\\(q_{rxn} = -C_{cal} \\times \\Delta T\\\\[6pt]q_{soln} = C_s \\times m \\times \\Delta T = -q_{rxn}\\)`,
+            table: [["C꜀ₐₗ","Calorimeter constant","kJ/°C"],["m","Mass of solution","g"],["Cs","Specific heat","J/g·K"]],
+            relationship: "Heat released by reaction = heat absorbed by calorimeter (equal and opposite)",
+            example: "Ccal = 5.431 kJ/°C, ΔT = 4.857°C → qrxn = −5.431 × 4.857 = −26.38 kJ"
+          }
+        ]
+      },
+      {
+        label: "Real Gases",
+        items: [
+          {
+            id: "jt", name: "Joule-Thomson Effect",
+            formula: `\\(\\mu_{JT} = \\left(\\dfrac{\\partial T}{\\partial P}\\right)_H\\)`,
+            table: [["μJT > 0","Low temperature","Gas cools on expansion"],["μJT < 0","High temperature","Gas warms on expansion"],["μJT = 0","Ideal gas","No temperature change"],["Unit","K/atm or K/Pa","—"]],
+            relationship: "Real gases change temperature when expanding through a throttle at constant enthalpy",
+            example: "Used in refrigerators and air conditioners — gas expands and cools"
+          }
+        ]
+      }
+    ]
+  },
+
+  3: {
+    title: "The Second Law",
+    color: "#f59e0b",
+    sections: [
+      {
+        label: "Entropy Basics",
+        items: [
+          {
+            id: "entropy", name: "Entropy Definition",
+            formula: `\\(dS = \\dfrac{dq_{rev}}{T}\\quad\\Rightarrow\\quad\\Delta S = \\dfrac{q_{rev}}{T}\\\\[8pt]\\text{Isothermal ideal gas: }\\Delta S = nR\\ln\\dfrac{V_f}{V_i}\\)`,
+            table: [["ΔS","Entropy change","J/K"],["qrev","Reversible heat","J"],["T","Temperature","K"]],
+            relationship: "Entropy measures disorder — increases for spontaneous processes",
+            example: "1 mol ideal gas doubles volume at constant T → ΔS = (1)(8.314)ln2 = +5.76 J/K"
+          },
+          {
+            id: "boltzmann", name: "Boltzmann Equation",
+            formula: `\\(S = k\\ln W\\quad\\Rightarrow\\quad\\Delta S = k\\ln\\dfrac{W_f}{W_i}\\)`,
+            table: [["k","Boltzmann constant","1.38×10⁻²³ J/K"],["W","Number of microstates","dimensionless"]],
+            relationship: "More microstates = higher entropy. Solid < Liquid < Gas",
+            example: "Mixing gases → W increases dramatically → ΔS > 0"
+          }
+        ]
+      },
+      {
+        label: "The Second Law",
+        items: [
+          {
+            id: "secondlaw", name: "The Second Law",
+            formula: `\\(\\Delta S_{univ} = \\Delta S_{sys} + \\Delta S_{surr}\\)`,
+            table: [["ΔSuniv > 0","Spontaneous process","entropy increases"],["ΔSuniv = 0","Reversible / equilibrium","—"],["ΔSuniv < 0","Non-spontaneous","impossible spontaneously"]],
+            relationship: "The entropy of the universe increases for every spontaneous process",
+            example: "Heat flow from hot → cold: ΔSsys < 0, ΔSsurr > 0, ΔSuniv > 0 ✅"
+          },
+          {
+            id: "surr", name: "Entropy of Surroundings",
+            formula: `\\(\\Delta S_{surr} = \\dfrac{-\\Delta H_{sys}}{T}\\)`,
+            table: [["Exothermic (ΔH < 0)","ΔSsurr > 0","surroundings gain entropy"],["Endothermic (ΔH > 0)","ΔSsurr < 0","surroundings lose entropy"]],
+            relationship: "Heat released to surroundings increases their entropy; heat absorbed decreases it",
+            example: "N₂ + 3H₂ → 2NH₃, ΔH = −92.6 kJ at 298 K → ΔSsurr = +92600/298 = +311 J/K·mol"
+          }
+        ]
+      },
+      {
+        label: "Entropy Changes",
+        items: [
+          {
+            id: "phasetrans", name: "Entropy of Phase Transitions",
+            formula: `\\(\\Delta S_{trs} = \\dfrac{\\Delta H_{trs}}{T_{trs}}\\)`,
+            table: [["ΔHₜᵣₛ","Enthalpy of transition","J/mol"],["Tₜᵣₛ","Transition temperature","K"],["ΔSₜᵣₛ","Entropy of transition","J/K·mol"],["Trouton's Rule","ΔSvap ≈ 85 J/K·mol","most liquids"]],
+            relationship: "At the transition temperature, the two phases are in equilibrium and ΔG = 0",
+            example: "Melting ice at 273 K: ΔHfus = 6010 J/mol → ΔS = 6010/273 = +22.0 J/K·mol"
+          },
+          {
+            id: "srxn", name: "Standard Entropy of Reaction",
+            formula: `\\(\\Delta S°_{rxn} = \\sum nS°(\\text{products}) - \\sum mS°(\\text{reactants})\\)`,
+            table: [["Key rule","S° for elements ≠ 0","unlike ΔHf°"],["S° values","Always positive","for all substances"],["More gas moles","ΔS positive +","—"],["Fewer gas moles","ΔS negative −","—"]],
+            relationship: "Unlike ΔH°f, standard entropy S° values for elements are NOT zero",
+            example: "N₂(g) + 3H₂(g) → 2NH₃(g): 4 mol gas → 2 mol gas → ΔS°rxn is negative (−)"
+          }
+        ]
+      },
+      {
+        label: "The Third Law",
+        items: [
+          {
+            id: "thirdlaw", name: "Third Law of Thermodynamics",
+            formula: `\\(S = 0\\quad\\text{at } T = 0\\text{ K (perfect crystal)}\\)`,
+            table: [["Perfect crystal at 0 K","S = 0","absolute zero"],["Any real substance","S > 0","above 0 K"],["Importance","Absolute S° values","calculable"]],
+            relationship: "Entropy of a perfect crystal at absolute zero is zero — allows absolute entropy values to be tabulated",
+            example: "S°(H₂O, l, 298 K) = 69.9 J/K·mol — an absolute value, not a change"
+          }
+        ]
+      },
+      {
+        label: "Free Energy",
+        items: [
+          {
+            id: "gibbs", name: "Gibbs Free Energy",
+            formula: `\\(G = H - TS\\\\[6pt]\\Delta G = \\Delta H - T\\Delta S\\\\[6pt]\\Delta G° = \\Delta H° - T\\Delta S°\\)`,
+            table: [["ΔG < 0","Spontaneous ✅","—"],["ΔG = 0","Equilibrium ⚖️","—"],["ΔG > 0","Non-spontaneous ❌","—"],["Unit","kJ/mol","—"]],
+            relationship: "⚠️ Convert ΔS from J to kJ before calculating! Most useful function for chemistry at constant T and P",
+            example: "ΔH = 180.7 kJ, ΔS = 24.7 J/K at 298 K → ΔG° = 180.7 − (298)(0.0247) = +173.3 kJ"
+          },
+          {
+            id: "sponttable", name: "Spontaneity Summary Table",
+            formula: `\\(\\Delta G = \\Delta H - T\\Delta S\\)`,
+            table: [["ΔH (−), ΔS (+)","ΔG always −","Spontaneous at ALL T ✅"],["ΔH (+), ΔS (−)","ΔG always +","Non-spontaneous always ❌"],["ΔH (−), ΔS (−)","ΔG − at low T","Spontaneous at LOW T only"],["ΔH (+), ΔS (+)","ΔG − at high T","Spontaneous at HIGH T only"]],
+            relationship: "Temperature determines which factor dominates when ΔH and ΔS have the same sign",
+            example: "Melting ice: ΔH > 0, ΔS > 0 → spontaneous only above 273 K (high T)"
+          },
+          {
+            id: "dgf", name: "Standard ΔG from Formation",
+            formula: `\\(\\Delta G°_{rxn} = \\sum n\\Delta G°_f(\\text{products}) - \\sum m\\Delta G°_f(\\text{reactants})\\)`,
+            table: [["ΔG°f","Standard free energy of formation","kJ/mol"],["Elements stable","ΔG°f = 0","—"]],
+            relationship: "Same approach as ΔH°rxn but using Gibbs energies of formation",
+            example: "Use tabulated ΔG°f values to find ΔG°rxn without needing ΔH° and ΔS° separately"
+          },
+          {
+            id: "helmholtz", name: "Helmholtz Energy",
+            formula: `\\(\\Delta A = \\Delta U - T\\Delta S\\)`,
+            table: [["ΔA < 0","Spontaneous at constant T, V","—"],["ΔA = 0","Equilibrium at constant T, V","—"],["vs Gibbs","A: constant V","G: constant P"]],
+            relationship: "Used for constant volume processes; Gibbs G is used for constant pressure (more common in chemistry)",
+            example: "Reactions in a rigid closed container → use ΔA instead of ΔG"
+          }
+        ]
+      }
+    ]
+  },
+
+  4: {
+    title: "Phase Diagrams (One Component)",
+    color: "#ef4444",
+    sections: [
+      {
+        label: "Phase Basics",
+        items: [
+          {
+            id: "phasedef", name: "Phase & Phase Transition",
+            formula: `\\(\\mu_1 = \\mu_2\\quad\\text{at }T_{trs}\\text{ (equilibrium)}\\)`,
+            table: [["Phase","Uniform state of matter","solid, liquid, gas"],["Phase transition","Conversion between phases","at characteristic T"],["Metastable phase","Kinetically trapped phase","e.g. diamond"],["Tₜᵣₛ","Transition temperature","where two phases coexist"]],
+            relationship: "The phase with the lowest chemical potential μ is the most stable at any given T and P",
+            example: "Diamond is metastable carbon — thermodynamically unstable but kinetically persistent"
+          }
+        ]
+      },
+      {
+        label: "Key Points",
+        items: [
+          {
+            id: "triplepoint", name: "Triple & Critical Points",
+            formula: `\\(\\text{Triple point: } \\mu_{solid} = \\mu_{liquid} = \\mu_{gas}\\)`,
+            table: [["Triple point T₃","Three phases coexist","Water: 273.16 K, 611 Pa"],["Critical point Tc","Liquid-vapor boundary ends","Water: 647 K, 22.06 MPa"],["Normal Tb","Vapor pressure = 1 atm","Water: 373.15 K"],["Normal Tf","Solid-liquid at 1 atm","Water: 273.15 K"]],
+            relationship: "Triple point is fixed (invariant, F = 0). Above critical point → supercritical fluid",
+            example: "CO₂ triple point at 5.11 atm → liquid CO₂ cannot exist at atmospheric pressure"
+          }
+        ]
+      },
+      {
+        label: "Equations",
+        items: [
+          {
+            id: "clapeyron", name: "Clapeyron Equation",
+            formula: `\\(\\dfrac{dP}{dT} = \\dfrac{\\Delta_{trs}H}{T_{trs}\\,\\Delta_{trs}V}\\)`,
+            table: [["dP/dT","Slope of phase boundary","Pa/K"],["ΔₜᵣₛH","Enthalpy of transition","J/mol"],["ΔₜᵣₛV","Volume change","m³/mol"],["Most substances","Positive slope ↗","solid denser than liquid"],["Water","Negative slope ↙","ice less dense than liquid"]],
+            relationship: "Describes how the phase boundary between ANY two phases varies with temperature and pressure",
+            example: "Increasing pressure on water lowers its melting point (negative slope)"
+          },
+          {
+            id: "clausius", name: "Clausius-Clapeyron Equation",
+            formula: `\\(\\ln\\dfrac{P_2}{P_1} = -\\dfrac{\\Delta_{vap}H}{R}\\left(\\dfrac{1}{T_2} - \\dfrac{1}{T_1}\\right)\\)`,
+            table: [["P","Vapor pressure","atm / Pa"],["ΔvapH","Enthalpy of vaporization","J/mol"],["R","Gas constant","8.314 J/mol·K"],["T","Temperature","K"]],
+            relationship: "Specifically for the liquid-vapor boundary — relates vapor pressure to temperature",
+            example: "Given P₁ and T₁ with known ΔvapH → find vapor pressure P₂ at any temperature T₂"
+          },
+          {
+            id: "transentropy", name: "Transition Entropy",
+            formula: `\\(\\Delta S_{trs} = \\dfrac{\\Delta H_{trs}}{T_{trs}}\\)`,
+            table: [["Vaporization","ΔSvap ≈ 85 J/K·mol","Trouton's Rule"],["Fusion","ΔSfus = ΔHfus/Tf","varies by substance"]],
+            relationship: "At equilibrium (the transition temperature), ΔG = 0 so ΔH = TΔS",
+            example: "Water vaporization: ΔHvap = 40.7 kJ/mol at 373 K → ΔSvap = 40700/373 = 109 J/K·mol"
+          }
+        ]
+      },
+      {
+        label: "Famous Diagrams",
+        items: [
+          {
+            id: "co2phase", name: "Carbon Dioxide (CO₂)",
+            formula: `\\(T_3 = 216.8\\text{ K},\\; P_3 = 5.11\\text{ atm}\\\\[4pt]T_c = 304.2\\text{ K},\\; P_c = 72.9\\text{ atm}\\)`,
+            table: [["Triple point","5.11 atm (above 1 atm)","liquid phase cannot exist at atmospheric P"],["Dry ice","Solid sublimes directly","at 1 atm, −78.5°C"],["Positive slope","Solid-liquid boundary","solid is denser than liquid"]],
+            relationship: "Triple point above 1 atm means CO₂ skips the liquid phase at normal atmospheric pressure",
+            example: "CO₂ cylinder at 25°C contains liquid at ~67 atm. Release at 1 atm → solid snow forms"
+          },
+          {
+            id: "h2ophase", name: "Water (H₂O)",
+            formula: `\\(T_3 = 273.16\\text{ K},\\; P_3 = 611\\text{ Pa}\\\\[4pt]T_c = 647\\text{ K},\\; P_c = 22.06\\text{ MPa}\\)`,
+            table: [["Negative slope","Solid-liquid boundary","ice less dense than liquid"],["Many solid phases","Ice I to Ice XI","different crystal structures"],["Triple point","273.16 K, 611 Pa","basis of temperature scale"]],
+            relationship: "Unique: solid-liquid boundary has NEGATIVE slope because ice is less dense than liquid water",
+            example: "Increasing pressure on ice → melting point decreases → ice melts under pressure of a skate blade"
+          },
+          {
+            id: "hephase", name: "Helium (He)",
+            formula: `\\(T_c = 5.20\\text{ K},\\; T_\\lambda = 2.17\\text{ K}\\)`,
+            table: [["No solid at 1 atm","Needs > 20 bar","unique among all substances"],["λ-line","Liquid-liquid boundary","He-I ↔ He-II"],["He-II","Superfluid","zero viscosity"],["hcp / bcc","Two solid phases","different packing arrangements"]],
+            relationship: "Only known substance with a liquid-liquid phase boundary — He-II is a superfluid",
+            example: "He-II climbs the walls of containers and flows with zero resistance"
+          }
+        ]
+      }
+    ]
+  },
+
+  5: {
+    title: "Simple Mixtures",
+    color: "#ec4899",
+    sections: [
+      {
+        label: "Partial Molar Quantities",
+        items: [
+          {
+            id: "pmv", name: "Partial Molar Volume",
+            formula: `\\(V_J = \\left(\\dfrac{\\partial V}{\\partial n_J}\\right)_{T,P,n'}\\\\[8pt]V = n_A V_A + n_B V_B\\)`,
+            table: [["Vⱼ","Partial molar volume","cm³/mol"],["V","Total volume","cm³ or L"],["n","Moles of component","mol"]],
+            relationship: "Partial molar volume changes with composition — not the same as molar volume of pure substance",
+            example: "1 mol water in pure water → +18 cm³; 1 mol water in ethanol → +14 cm³ only"
+          },
+          {
+            id: "chempot", name: "Chemical Potential",
+            formula: `\\(\\mu_J = \\left(\\dfrac{\\partial G}{\\partial n_J}\\right)_{T,P,n'}\\\\[8pt]\\mu_i = \\mu_i^\\circ + RT\\ln a_i\\)`,
+            table: [["μ","Chemical potential","J/mol"],["μ°","Standard chemical potential","J/mol"],["a","Activity","dimensionless"],["Rule","Lowest μ = most stable","—"]],
+            relationship: "Transfer occurs spontaneously from high μ → low μ until μ₁ = μ₂ at equilibrium",
+            example: "Water evaporates until μ(liquid) = μ(vapor) — equilibrium vapor pressure"
+          },
+          {
+            id: "gibbs-duhem", name: "Gibbs-Duhem Equation",
+            formula: `\\(n_A\\,d\\mu_A + n_B\\,d\\mu_B = 0\\\\[6pt]d\\mu_B = -\\dfrac{n_A}{n_B}\\,d\\mu_A\\)`,
+            table: [["Meaning","μA and μB cannot change independently","—"],["Use","Determine one partial molar quantity from the other","—"]],
+            relationship: "If one component's chemical potential increases, the other's must decrease",
+            example: "If activity of solvent decreases, activity of solute must change in a related way"
+          }
+        ]
+      },
+      {
+        label: "Thermodynamics of Mixing",
+        items: [
+          {
+            id: "mixing", name: "Thermodynamics of Mixing",
+            formula: `\\(\\Delta_{mix}G = nRT(x_A\\ln x_A + x_B\\ln x_B)\\\\[6pt]\\Delta_{mix}S = -nR(x_A\\ln x_A + x_B\\ln x_B)\\\\[6pt]\\Delta_{mix}H = 0\\text{ (ideal)}\\)`,
+            table: [["ΔmixG","Always negative","mixing is spontaneous ✅"],["ΔmixS","Always positive","disorder increases"],["ΔmixH","Zero for ideal","no A-B interactions"],["x","Mole fraction","dimensionless"]],
+            relationship: "Mixing is always spontaneous (ΔmixG < 0) because entropy always increases",
+            example: "Equimolar mixing xA = xB = 0.5: ΔmixG/nRT = 2(0.5 ln 0.5) = −0.693 RT"
+          }
+        ]
+      },
+      {
+        label: "Vapor Pressure Laws",
+        items: [
+          {
+            id: "raoult", name: "Raoult's Law",
+            formula: `\\(P_A = x_A P_A^*\\\\[6pt]\\text{VPL} = P_A^* - P_A = x_B P_A^*\\)`,
+            table: [["Pₐ","Vapor pressure of A in solution","kPa"],["P*ₐ","Vapor pressure of pure A","kPa"],["xₐ","Mole fraction of A in liquid","dimensionless"],["Applies to","Solvent (xA → 1)","or ideal solutions"]],
+            relationship: "Adding a non-volatile solute lowers the vapor pressure of the solvent",
+            example: "xB = 0.1, P*A = 100 kPa → PA = 0.9 × 100 = 90 kPa → VPL = 10 kPa"
+          },
+          {
+            id: "henry", name: "Henry's Law",
+            formula: `\\(P_B = x_B K_B\\quad\\text{or}\\quad P_B = b_B K_B\\)`,
+            table: [["P꜀ᴮ","Vapor pressure of solute","kPa"],["K꜀ᴮ","Henry's constant","kPa"],["b","Molality","mol/kg"],["Applies to","Solute (xB → 0)","dilute solutions"]],
+            relationship: "For dilute solutions, solute vapor pressure is proportional to its mole fraction",
+            example: "Solubility of O₂ in blood — important for diving physiology"
+          }
+        ]
+      },
+      {
+        label: "Colligative Properties",
+        items: [
+          {
+            id: "fpd", name: "Freezing Point Depression",
+            formula: `\\(\\Delta T_f = K_f \\cdot b \\cdot i\\)`,
+            table: [["ΔTf","Freezing point depression","°C or K"],["Kf","Cryoscopic constant","K·kg/mol"],["b","Molality","mol/kg"],["i","van't Hoff factor","# ions formed"],["Water Kf","1.86 K·kg/mol","—"]],
+            relationship: "Dissolving any solute lowers the freezing point — depends only on number of particles",
+            example: "1 m NaCl (i = 2) in water → ΔTf = 1.86 × 1 × 2 = 3.72°C"
+          },
+          {
+            id: "bpe", name: "Boiling Point Elevation",
+            formula: `\\(\\Delta T_b = K_b \\cdot b\\)`,
+            table: [["ΔTb","Boiling point elevation","°C or K"],["Kb","Ebullioscopic constant","K·kg/mol"],["b","Molality","mol/kg"],["Water Kb","0.512 K·kg/mol","—"]],
+            relationship: "Dissolving any non-volatile solute raises the boiling point",
+            example: "1 m sucrose in water → ΔTb = 0.512 × 1 = 0.512°C"
+          },
+          {
+            id: "osmotic", name: "Osmotic Pressure",
+            formula: `\\(\\Pi = [B]RT = \\dfrac{n_B}{V}RT\\)`,
+            table: [["Π","Osmotic pressure","atm / Pa"],["[B]","Molar concentration","mol/L"],["R","0.08206 L·atm/mol·K","—"],["T","Temperature","K"]],
+            relationship: "Most sensitive colligative property — ideal for measuring molar mass of large molecules",
+            example: "1 M solution at 298 K → Π = 1 × 0.08206 × 298 = 24.4 atm"
+          }
+        ]
+      },
+      {
+        label: "Activities",
+        items: [
+          {
+            id: "activity", name: "Solvent & Solute Activity",
+            formula: `\\(a_A = \\dfrac{P_A}{P_A^*} = \\gamma_A x_A\\\\[8pt]a_B = \\gamma_B\\dfrac{b}{b^\\circ}\\)`,
+            table: [["aₐ","Activity of solvent","= 1 for pure solvent"],["γ","Activity coefficient","→ 1 at ideal conditions"],["b°","Standard molality","1 mol/kg"]],
+            relationship: "Activity accounts for non-ideal behavior — replaces concentration in thermodynamic equations",
+            example: "Dilute ideal solution: aA ≈ xA and aB ≈ b/b°"
+          },
+          {
+            id: "dh", name: "Debye-Hückel Limiting Law",
+            formula: `\\(\\log\\gamma_\\pm = -A|z_+z_-|I^{1/2}\\\\[6pt]I = \\dfrac{1}{2}\\sum z_i^2 m_i\\)`,
+            table: [["γ±","Mean activity coefficient","dimensionless"],["A","0.509","for water at 25°C"],["I","Ionic strength","dimensionless"],["z","Charge number of ion","—"]],
+            relationship: "Valid only at low concentrations — predicts activity coefficients for electrolyte solutions",
+            example: "0.01 m NaCl → I = 0.01 → log γ± = −0.509×1×0.1 = −0.051 → γ± = 0.889"
+          }
+        ]
+      }
+    ]
+  },
+
+  6: {
+    title: "Phase Diagrams (Two Components)",
+    color: "#8b5cf6",
+    sections: [
+      {
+        label: "The Phase Rule",
+        items: [
+          {
+            id: "phaserule", name: "The Phase Rule",
+            formula: `\\(F = C - P + 2\\)`,
+            table: [["F","Degrees of freedom","variables changeable without changing # phases"],["C","Components","minimum independent species"],["P","Phases","number of phases at equilibrium"],["C + A + 3H₂O","C = 1","3 species − 1 rxn − 1 constraint = 1"]],
+            relationship: "More phases present = fewer degrees of freedom. At triple point F = 0 (invariant)",
+            example: "Binary mixture (C = 2), 2 phases → F = 2 − 2 + 2 = 2 (vary T and composition)"
+          }
+        ]
+      },
+      {
+        label: "Vapor Pressure Diagrams",
+        items: [
+          {
+            id: "tvapor", name: "Total Vapor Pressure",
+            formula: `\\(P_{total} = x_A P_A^* + x_B P_B^* = P_B^* + (P_A^* - P_B^*)x_A\\)`,
+            table: [["P","Total vapor pressure","kPa or atm"],["x","Mole fraction in liquid","dimensionless"],["P*","Vapor pressure of pure","kPa or atm"]],
+            relationship: "Total vapor pressure varies linearly with composition for an ideal binary mixture",
+            example: "Benzene/Toluene: P*A = 75, P*B = 22 Torr, xA = 0.5 → P = 48.5 Torr"
+          },
+          {
+            id: "lever", name: "The Lever Rule",
+            formula: `\\(n_\\alpha l_\\alpha = n_\\beta l_\\beta\\quad\\Rightarrow\\quad\\dfrac{n_\\alpha}{n_\\beta} = \\dfrac{l_\\beta}{l_\\alpha}\\)`,
+            table: [["nα, nβ","Amount of each phase","mol"],["lα, lβ","Distance from point to boundary","on tie line"],["Use","Draw horizontal tie line across 2-phase region","—"]],
+            relationship: "The farther from a phase boundary, the more of that phase is present",
+            example: "lβ = 0.42, lα = 0.06 → nα/nβ = 7 (7× more of phase α)"
+          }
+        ]
+      },
+      {
+        label: "T-Composition Diagrams",
+        items: [
+          {
+            id: "distil", name: "Distillation & Theoretical Plates",
+            formula: `\\(y_A = \\dfrac{x_A P_A^*}{P_A^* x_A + P_B^*(1-x_A)}\\)`,
+            table: [["Bubble point line","Lower boundary","liquid starts to vaporize"],["Dew point line","Upper boundary","vapor starts to condense"],["Vapor composition","Richer in more volatile component","lower Tb"],["Theoretical plate","One vaporization-condensation cycle","—"]],
+            relationship: "Vapor is always richer in the more volatile component (lower boiling point)",
+            example: "Benzene (Tb = 80°C) / Toluene (Tb = 111°C) → vapor enriched in benzene"
+          }
+        ]
+      },
+      {
+        label: "Azeotropes",
+        items: [
+          {
+            id: "azeotrope", name: "Azeotropes",
+            formula: `\\(\\dfrac{dP}{dx_A} = 0\\quad\\text{(azeotropic condition)}\\)`,
+            table: [["Maximum azeotrope","Strong A-B attraction","lowers vapor pressure — e.g. CHCl₃/Acetone"],["Minimum azeotrope","Weak A-B interaction","raises vapor pressure — e.g. EtOH/Water"],["Consequence","Vapor = Liquid composition","distillation cannot separate"]],
+            relationship: "At the azeotrope, the mixture boils without change in composition — cannot be separated by distillation alone",
+            example: "HCl/water azeotrope at 80% water → boils unchanged at 108.6°C"
+          }
+        ]
+      },
+      {
+        label: "Liquid-Liquid Diagrams",
+        items: [
+          {
+            id: "lldiag", name: "Critical Solution Temperatures",
+            formula: `\\(F = C - P + 2 = 2 - 2 + 2 = 2\\text{ (in two-phase region)}\\)`,
+            table: [["Tuc","Upper critical solution T","above → fully miscible"],["Tlc","Lower critical solution T","below → fully miscible"],["Between Tlc and Tuc","Partially miscible","two phases form"],["Nicotine/Water","Both Tuc and Tlc","miscible only below 61°C and above 210°C"]],
+            relationship: "At critical solution temperature, the two phases become identical — one phase forms",
+            example: "Hexane/Nitrobenzene → upper critical T only; two layers below Tuc"
+          }
+        ]
+      },
+      {
+        label: "Liquid-Solid Diagrams",
+        items: [
+          {
+            id: "eutectic", name: "Eutectic Systems",
+            formula: `\\(\\text{Eutectic: lowest melting point of any mixture}\\)`,
+            table: [["Eutectic point","Lowest Tm of any mixture","both solids crystallize together"],["Congruent melting","Melts into same composition","compound is stable"],["Incongruent melting","Decomposes on melting","peritectic reaction"],["Eutectic composition","Freezes at single fixed T","no prior solid deposition"]],
+            relationship: "Below eutectic temperature, only solid phases exist for any composition",
+            example: "Pb-Sn solder: eutectic at 183°C, 38.1% Pb — lowest melting point of any Pb-Sn mixture"
+          }
+        ]
+      }
+    ]
+  },
+
+  7: {
+    title: "Chemical Equilibrium",
+    color: "#06b6d4",
+    sections: [
+      {
+        label: "Gibbs Energy & Equilibrium",
+        items: [
+          {
+            id: "rxnG", name: "Reaction Gibbs Energy",
+            formula: `\\(\\Delta_r G = \\mu_B - \\mu_A\\\\[6pt]\\Delta_r G = \\Delta_r G^\\circ + RT\\ln Q\\)`,
+            table: [["ΔᵣG < 0","Forward reaction spontaneous ✅","—"],["ΔᵣG = 0","System at equilibrium ⚖️","—"],["ΔᵣG > 0","Reverse reaction spontaneous 🔄","—"]],
+            relationship: "ΔᵣG tells you which direction a reaction will go at any given composition",
+            example: "If Q < K → ΔᵣG < 0 → reaction proceeds forward to make more products"
+          },
+          {
+            id: "stdrxnG", name: "Standard Reaction Gibbs Energy",
+            formula: `\\(\\Delta_r G^\\circ = \\sum\\nu\\Delta_f G^\\circ(\\text{products}) - \\sum\\nu\\Delta_f G^\\circ(\\text{reactants})\\)`,
+            table: [["ν","Stoichiometric number","+ for products, − for reactants"],["ΔfG°","Standard Gibbs of formation","kJ/mol"],["Elements stable","ΔfG° = 0","—"]],
+            relationship: "Same formula structure as ΔH°rxn — products minus reactants weighted by stoichiometry",
+            example: "N₂(g) + 3H₂(g) → 2NH₃(g): ΔrG° = 2(−16.5) − [0 + 0] = −33 kJ/mol"
+          }
+        ]
+      },
+      {
+        label: "Reaction Quotient",
+        items: [
+          {
+            id: "quotient", name: "Reaction Quotient Q",
+            formula: `\\(Q = \\dfrac{\\text{activities of products}}{\\text{activities of reactants}}\\\\[8pt]\\text{e.g. } 2A + 3B \\rightarrow C + 2D:\\quad Q = \\dfrac{a_C a_D^2}{a_A^2 a_B^3}\\)`,
+            table: [["Q < K","Reaction goes forward","more products needed"],["Q = K","At equilibrium","no net change"],["Q > K","Reaction goes backward","more reactants needed"]],
+            relationship: "Each species is raised to its stoichiometric coefficient. Comparing Q to K tells us the direction of reaction",
+            example: "For 2A + 3B → C + 2D: v_A = −2, v_B = −3, v_C = +1, v_D = +2"
+          }
+        ]
+      },
+      {
+        label: "Equilibrium Constant",
+        items: [
+          {
+            id: "Kconst", name: "Equilibrium Constant K",
+            formula: `\\(\\Delta_r G^\\circ = -RT\\ln K\\\\[6pt]\\ln K = \\dfrac{-\\Delta_r G^\\circ}{RT}\\)`,
+            table: [["ΔrG° very negative","K >> 1","products strongly favored"],["ΔrG° ≈ 0","K ≈ 1","equal amounts"],["ΔrG° very positive","K << 1","reactants strongly favored"],["Unit","dimensionless","—"]],
+            relationship: "K is fixed at a given temperature. Changes in composition affect Q, not K",
+            example: "ΔrG° = −33 kJ/mol at 298 K → ln K = 33000/(8.314×298) = 13.3 → K ≈ 6×10⁵"
+          },
+          {
+            id: "masterEq", name: "Master Equation",
+            formula: `\\(\\boxed{\\Delta_r G^\\circ = -RT\\ln K = \\Delta_r H^\\circ - T\\Delta_r S^\\circ}\\)`,
+            table: [["Know ΔfG°","→ ΔrG° → K","—"],["Know K at T₁ + ΔH°","→ K at T₂","—"],["Know K at several T","→ ΔrH°","non-calorimetric method"]],
+            relationship: "Links thermodynamics (ΔH°, ΔS°) to equilibrium (K) — the central equation of chemical thermodynamics",
+            example: "From slope of −ln K vs 1/T graph → extract ΔrH° without a calorimeter"
+          }
+        ]
+      },
+      {
+        label: "Le Chatelier's Principle",
+        items: [
+          {
+            id: "lechat", name: "Le Chatelier's Principle",
+            formula: `\\(\\text{A system at equilibrium resists disturbances}\\)`,
+            table: [["↑ reactant concentration","Shifts forward → products ✅","—"],["↑ product concentration","Shifts backward → reactants 🔄","—"],["↑ pressure","Shifts toward fewer gas moles","—"],["↑ T (endothermic)","K increases → more products","—"],["↑ T (exothermic)","K decreases → more reactants","—"],["Add catalyst","No effect on equilibrium","only speeds up rate"]],
+            relationship: "A system at equilibrium, when disturbed, shifts to minimize the effect of that disturbance",
+            example: "Haber process N₂ + 3H₂ ⇌ 2NH₃: high P favors products (4 mol → 2 mol gas)"
+          }
+        ]
+      },
+      {
+        label: "Temperature Dependence",
+        items: [
+          {
+            id: "vanthoff", name: "Van't Hoff Equation",
+            formula: `\\(\\dfrac{d\\ln K}{dT} = \\dfrac{\\Delta_r H^\\circ}{RT^2}\\\\[8pt]\\dfrac{d\\ln K}{d(1/T)} = -\\dfrac{\\Delta_r H^\\circ}{R}\\)`,
+            table: [["Exothermic (ΔH° < 0)","K decreases as T rises","equilibrium shifts toward reactants"],["Endothermic (ΔH° > 0)","K increases as T rises","equilibrium shifts toward products"],["Graph","−ln K vs 1/T","slope = ΔrH°/R"]],
+            relationship: "Plotting −ln K vs 1/T gives a straight line — slope = ΔrH°/R (non-calorimetric measurement)",
+            example: "Exothermic reaction: as T increases, K falls → fewer products at equilibrium"
+          },
+          {
+            id: "Kdifftemp", name: "K at Different Temperatures",
+            formula: `\\(\\ln\\dfrac{K_2}{K_1} = \\dfrac{\\Delta_r H^\\circ}{R}\\left(\\dfrac{1}{T_1} - \\dfrac{1}{T_2}\\right)\\)`,
+            table: [["K₁","K at temperature T₁","known"],["K₂","K at temperature T₂","to find"],["ΔrH°","Assumed constant","over temperature range"]],
+            relationship: "If ΔrH° is approximately constant over the range, this equation directly gives K at any new temperature",
+            example: "K₁ = 977 at 298 K, ΔrH° = −92 kJ/mol → at 500 K: K₂ ≈ 5×10⁻⁴"
+          }
+        ]
+      }
+    ]
+  }
+
+};
+
+// ═══════════════════════════════════════════
+//  RENDER ENGINE
+// ═══════════════════════════════════════════
+let currentChapter = null;
+let currentItem = null;
+
+function openChapter(num) {
+  currentChapter = num;
+  const ch = chapters[num];
+  document.getElementById('home').style.display = 'none';
+  const page = document.getElementById('chapter-page');
+  page.style.display = 'flex';
+  page.style.setProperty('--chapter-accent', ch.color);
+
+  document.getElementById('sidebar-num').textContent = `Chapter ${String(num).padStart(2,'0')}`;
+  document.getElementById('sidebar-title').textContent = ch.title;
+
+  // Build sidebar
+  const nav = document.getElementById('sidebar-nav');
+  nav.innerHTML = '';
+  let firstItem = null;
+  ch.sections.forEach(sec => {
+    const secDiv = document.createElement('div');
+    secDiv.className = 'nav-section';
+    const lbl = document.createElement('div');
+    lbl.className = 'nav-section-label';
+    lbl.textContent = sec.label;
+    secDiv.appendChild(lbl);
+    sec.items.forEach(item => {
+      if (!firstItem) firstItem = item;
+      const el = document.createElement('div');
+      el.className = 'nav-item';
+      el.id = 'nav-' + item.id;
+      el.innerHTML = `<span class="nav-item-dot"></span>${item.name}`;
+      el.onclick = () => showFormula(item.id);
+      secDiv.appendChild(el);
+    });
+    nav.appendChild(secDiv);
+  });
+
+  // Build content pages
+  const content = document.getElementById('content-area');
+  content.innerHTML = '';
+  ch.sections.forEach(sec => {
+    sec.items.forEach(item => {
+      const page = buildFormulaPage(item, sec.label, num);
+      content.appendChild(page);
+    });
+  });
+
+  // Show first item
+  if (firstItem) showFormula(firstItem.id);
+
+  // Re-typeset math
+  if (window.MathJax) {
+    MathJax.typesetPromise([content]).catch(e => console.log(e));
+  }
+}
+
+function buildFormulaPage(item, sectionLabel, chNum) {
+  const div = document.createElement('div');
+  div.className = 'formula-page';
+  div.id = 'page-' + item.id;
+
+  const tableRows = item.table.map(row =>
+    `<tr><td>${row[0]}</td><td>${row[1]}</td><td style="color:var(--text-muted)">${row[2]}</td></tr>`
+  ).join('');
+
+  div.innerHTML = `
+    <div class="formula-header">
+      <div class="formula-tag">${sectionLabel}</div>
+      <div class="formula-title">${item.name}</div>
+    </div>
+
+    <div class="section-label">Formula</div>
+    <div class="formula-box">${item.formula}</div>
+
+    <div class="section-label" style="margin-top:20px">Variables & Units</div>
+    <table class="law-table">
+      <thead><tr><th>Symbol</th><th>Variable</th><th>Unit / Value</th></tr></thead>
+      <tbody>${tableRows}</tbody>
+    </table>
+
+    <div class="rule-box">${item.relationship}</div>
+
+    <div class="example-box">
+      <div class="example-label">Example</div>
+      ${item.example}
+    </div>
+  `;
+  return div;
+}
+
+function showFormula(id) {
+  // Hide all pages
+  document.querySelectorAll('.formula-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+  // Show selected
+  const page = document.getElementById('page-' + id);
+  const nav = document.getElementById('nav-' + id);
+  if (page) {
+    page.classList.add('active');
+    // Scroll content to top
+    document.getElementById('content-area').scrollTop = 0;
+    // Re-typeset this page
+    if (window.MathJax) MathJax.typesetPromise([page]).catch(e => {});
+  }
+  if (nav) {
+    nav.classList.add('active');
+    nav.scrollIntoView({ block: 'nearest' });
+  }
+}
+
+function goHome() {
+  document.getElementById('chapter-page').style.display = 'none';
+  document.getElementById('home').style.display = 'flex';
+}
+</script>
+
+</body>
+</html>
